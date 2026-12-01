@@ -9,3 +9,6 @@ export async function registro(datos) {
   const { data } = await api.post('/auth/registro', datos);
   return data;
 }
+export async function logout() {
+  await api.post('/auth/logout');
+}

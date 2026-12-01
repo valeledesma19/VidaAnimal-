@@ -19,7 +19,7 @@ export default function Login() {
 
     try {
       const data = await loginService(email, password);
-      login(data.token, data.rol);
+      login(data.rol);
 
       if (data.rol === 'EMPLEADO') {
         navigate('/empleado');

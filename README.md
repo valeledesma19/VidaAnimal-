@@ -77,6 +77,20 @@ El último `GRANT` es necesario a partir de PostgreSQL 15, que ya no otorga perm
 
 ### 2. Backend
 
+Generación de la clave JWT
+Generar una clave secreta aleatoria desde PowerShell ejecutando:
+
+$b = New-Object byte[] 64
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+[Convert]::ToBase64String($b)
+
+Copiar el resultado generado y configurarlo como valor de la variable de entorno JWT_SECRET.
+
+En el archivo application.properties, agregar:
+
+app.jwt.secret=${JWT_SECRET}
+
+La clave se obtiene desde una variable de entorno para evitar exponer información sensible en el código fuente.
 1. Copiar el archivo `vidaanimal-backend/src/main/resources/application-example.properties` con el nombre `application.properties` en la misma carpeta. Este archivo no se versiona, porque contiene credenciales.
 2. Completar los datos de conexión a PostgreSQL y las credenciales de Gmail:
 
@@ -90,6 +104,8 @@ spring.datasource.password=changeme
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+
+app.jwt.secret=${JWT_SECRET}
 
 spring.mail.host=smtp.gmail.com
 spring.mail.port=587

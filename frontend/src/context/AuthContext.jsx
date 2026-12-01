@@ -1,32 +1,27 @@
 import { createContext, useContext, useState } from 'react';
+import { logout as logoutService } from '../services/authService';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(localStorage.getItem('token'));
   const [rol, setRol] = useState(localStorage.getItem('rol'));
 
-  function login(nuevoToken, nuevoRol) {
-    localStorage.setItem('token', nuevoToken);
+  function login(nuevoRol) {
     localStorage.setItem('rol', nuevoRol);
-    setToken(nuevoToken);
     setRol(nuevoRol);
   }
 
-  function logout() {
-    localStorage.removeItem('token');
+  async function logout() {
+    try {
+      await logoutService();
+    } catch {
+      //
+    }
     localStorage.removeItem('rol');
-    setToken(null);
     setRol(null);
   }
 
-  const value = {
-    token,
-    rol,
-    estaAutenticado: !!token,
-    login,
-    logout,
-  };
+  const value = { rol, estaAutenticado: !!rol, login, logout };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

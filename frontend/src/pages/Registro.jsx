@@ -28,7 +28,7 @@ export default function Registro() {
 
     try {
       const data = await registroService(form);
-      login(data.token, data.rol);
+      login(data.rol);
       navigate('/cliente');
     } catch (err) {
       const mensaje = err.response?.data?.error || 'No se pudo completar el registro';

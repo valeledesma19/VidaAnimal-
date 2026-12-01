@@ -16,7 +16,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "app.jwt.secret=clave-solo-para-pruebas-automatizadas-0123456789")
 @AutoConfigureMockMvc
 class AuthControllerTest {
 
@@ -36,8 +36,10 @@ class AuthControllerTest {
                                 {"email":"cliente1@test.com","password":"cliente1234"}
                                 """))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.token").value("token-falso"))
-                .andExpect(jsonPath("$.rol").value("CLIENTE"));
+                .andExpect(jsonPath("$.rol").value("CLIENTE"))
+                .andExpect(jsonPath("$.token").doesNotExist())
+                .andExpect(cookie().value("token", "token-falso"))
+                .andExpect(cookie().httpOnly("token", true));
     }
 
     @Test
